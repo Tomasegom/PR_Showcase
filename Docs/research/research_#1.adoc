@@ -1,0 +1,81 @@
+= Demo AsciiDoc para Desarrolladores
+Tu Nombre <tu@email.com>
+v1.0, 2026-02-14
+:sectnums:
+:toc: left
+:source-highlighter: highlightjs
+:imagesdir: images
+:stylesheet: asciidoctor.css
+
+¡Bienvenido a esta demostración de AsciiDoc! Perfecto para documentar{sectnum} proyectos de software, juegos en Unity o sistemas de torneos.
+
+## Formateo de Texto
+*Negrita* para enfatizar features clave.
+_Itálica_ para términos técnicos.
+`Código inline` como `async/await`.
+Combina: *_negrita itálica_*.
+Superíndice H~2~O, E=mc^2^.[web:2]
+
+## Listas Prácticas
+Lista no ordenada para herramientas:
+
+* Unity para games.
+* VS Code como editor.
+* Firebase para DB en tiempo real.
+** Firestore para torneos.
+
+Lista ordenada para pasos de deploy:
+
+. Clona repo: `git clone tu-proyecto`.
+. Instala dependencias: `npm install`.
+. Corre app: `npm start`.
+[start=4]
+. Deploy a Vercel o Netlify.
+
+## Tabla de Comparación
+Compara frameworks que usas en desarrollo full-stack.
+
+| Framework | Lenguaje | Uso en Proyectos | Ventajas |
+|-----------|----------|------------------|----------|
+| Unity    | C#      | Game dev, VR    | Fácil prototipado, assets ricos [web:1] |
+| React    | JS      | Apps web        | Componentes reutilizables |
+| PySide6  | Python  | Apps desktop    | GUI rápida para tools |
+
+## Bloques de Código
+Ejemplo C# para Unity (manejo de input en juego):
+
+[source,csharp,title=PlayerController.cs]
+----
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour {
+    void Update() {
+        float moveX = Input.GetAxis("Horizontal");
+        transform.Translate(moveX * Time.deltaTime * 5f, 0, 0);
+    }
+}
+----
+
+Ejemplo JavaScript para torneo (gestión de brackets con Firebase):
+
+[source,javascript,title=tournament.js]
+----
+import { doc, setDoc } from 'firebase/firestore';
+
+async function addMatch(winnerId, loserId) {
+    const matchRef = doc(db, 'tournaments/1/matches', `${winnerId}_vs_${loserId}`);
+    await setDoc(matchRef, {
+        winner: winnerId,
+        score: '2-1',
+        timestamp: new Date()
+    });
+}
+----
+
+## Imágenes y Notas
+Inserta imagen: image::unity-screenshot.png[Unity VR Demo,width=400]
+
+> Nota: Usa este formato para README de GitHub o docs de apps innovadoras. ¡Prueba incluyendo código real de tus proyectos CETL![web:2]
+
+## Conclusión Rápida
+AsciiDoc es liviano, convertible a PDF/HTML y genial para devs creativos como tú.
